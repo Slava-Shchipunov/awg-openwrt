@@ -467,7 +467,7 @@ return network.registerProtocol('amneziawg', {
 			ev.preventDefault();
 		};
 
-		ss.parseConfig = function(data) {
+		ss.parseConfig = function(data, mode) {
 			const lines = String(data).split(/(\r?\n)+/),
 			    config = { peers: [] };
 			let section = null,
@@ -515,7 +515,7 @@ return network.registerProtocol('amneziawg', {
 			if (!stubValidator.apply('port', config.interface_listenport || '0'))
 				return _('ListenPort setting is invalid');
 
-			if (config.interface_mtu && !(stubValidator.apply('uinteger', config.interface_mtu) && stubValidator.apply('range', config.interface_mtu, [0, 8940])))
+			if (mode == 'full' && config.interface_mtu && !(stubValidator.apply('uinteger', config.interface_mtu) && stubValidator.apply('range', config.interface_mtu, [0, 8940])))
 				return _('MTU setting is invalid');
 
 			if (config.interface_headerprotectionkey && validateBase64(null, config.interface_headerprotectionkey) !== true)
@@ -602,7 +602,7 @@ return network.registerProtocol('amneziawg', {
 			const input = nodes.querySelector('textarea').value,
 			    error = nodes.querySelector('.alert-message'),
 			    cancel = nodes.nextElementSibling.querySelector('.btn'),
-			    config = this.parseConfig(input);
+			    config = this.parseConfig(input, mode);
 
 			if (typeof(config) == 'string') {
 				error.firstChild.data = _('Cannot parse configuration: %s').format(config);
@@ -621,7 +621,10 @@ return network.registerProtocol('amneziawg', {
 					s.getOption('public_key').getUIElement(s.section).setValue(keypair.pub);
 					s.getOption('listen_port').getUIElement(s.section).setValue(config.interface_listenport || '');
 					s.getOption('addresses').getUIElement(s.section).setValue(config.interface_address);
-					s.getOption('mtu').getUIElement(s.section).setValue(config.interface_mtu || '');
+
+					if (config.interface_mtu)
+						s.getOption('mtu').getUIElement(s.section).setValue(config.interface_mtu);
+
 					s.getOption('awg_jc').getUIElement(s.section).setValue(config.interface_jc || '');
 					s.getOption('awg_jmin').getUIElement(s.section).setValue(config.interface_jmin || '');
 					s.getOption('awg_jmax').getUIElement(s.section).setValue(config.interface_jmax || '');
