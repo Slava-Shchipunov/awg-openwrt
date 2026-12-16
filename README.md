@@ -209,7 +209,7 @@ AWG 2.0 can be built for a specific platform as follows:
 
 ## AWG 3.1
 
-Packages are built from AmneziaWG 3.1: kernel module `v3.1.20260906`, tools `v3.1.20260812`.
+Packages are built from AmneziaWG 3.1: kernel module `v3.1.20261113`, tools `v3.1.20260812`.
 
 In addition to the 2.0 parameters the following are available:
 
