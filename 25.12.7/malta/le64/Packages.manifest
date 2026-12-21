@@ -1,0 +1,43 @@
+Package: amneziawg-tools
+Version: 3.1.20260812-r1
+Depends: ip, kmod-amneziawg, libc
+Provides: amneziawg-tools-any
+Source: /__w/awg-openwrt/awg-openwrt/.tmp-awg-feed/amneziawg-tools
+License: GPL-2.0
+URL: https://amnezia.org/
+Maintainer: Amnezia Admin <admin@amnezia.org>
+Architecture: mips64el_mips64r2
+Installed-Size: 92977
+Description: Amnezia VPN — simple and free app to run a self-hosted VPN with high privacy requirements. This package provides the userspace control program for AmneziaWG, `awg`, a netifd protocol helper, and a re-resolve watchdog script.
+
+Package: kmod-amneziawg
+Version: 6.12.122.3.1.20261113-r1
+Depends: kernel=6.12.122~3a28666650dc327f4428a2b3dce4e313-r1, kmod-crypto-lib-chacha20poly1305, kmod-crypto-lib-curve25519, kmod-udptunnel4, kmod-udptunnel6
+Provides: kmod-amneziawg-any
+Source: /__w/awg-openwrt/awg-openwrt/.tmp-awg-feed/kmod-amneziawg
+Architecture: mips64el_mips64r2
+Installed-Size: 160339
+Description: AmneziaWG VPN Kernel Module
+
+Package: luci-i18n-amneziawg-ru
+Version: 0.261221.19442
+Depends: libc, luci-proto-amneziawg
+Provides: luci-i18n-amneziawg-ru-any
+Source: /__w/awg-openwrt/awg-openwrt/.tmp-awg-feed/luci-proto-amneziawg
+License: Apache-2.0
+Architecture: all
+Installed-Size: 10100
+Description: Translation for luci-proto-amneziawg - Русский (Russian)
+
+Package: luci-proto-amneziawg
+Version: 3.1.0-r1
+Depends: amneziawg-tools, libc, luci-lib-uqr, resolveip, ucode
+Provides: luci-proto-amneziawg-any
+Source: /__w/awg-openwrt/awg-openwrt/.tmp-awg-feed/luci-proto-amneziawg
+License: Apache-2.0
+URL: https://github.com/openwrt/luci
+Maintainer: OpenWrt LuCI community
+Architecture: all
+Installed-Size: 88605
+Description: Provides support and Web UI for AmneziaWG VPN
+
